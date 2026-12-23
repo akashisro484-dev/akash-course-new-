@@ -1,0 +1,15 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:640px;margin:auto;padding:20px}input,button{font:inherit;padding:12px;border-radius:8px;border:1px solid #bbb;width:100%;box-sizing:border-box;margin:5px 0}
+button{background:#c4161c;color:#fff;border:0}button.s{background:#555;width:auto;padding:8px 12px}.r{border:1px solid #ddd;border-radius:8px;padding:10px;margin:8px 0;word-break:break-all}.x{opacity:.5}</style></head><body>
+<h2>Course links</h2><input id="p" type="password" placeholder="Admin password"><input id="nm" placeholder="Student ka naam"><button id="mk">Naya link banao</button>
+<p id="o"></p><button id="ls">Saare links dikhao</button><div id="l"></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function api(b){b.password=$("p").value;return fetch("/api/admin",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function show(){api({action:"list"}).then(function(r){var l=$("l");l.textContent="";if(r.error){$("o").textContent=r.error;return}
+r.list.forEach(function(x){var d=document.createElement("div");d.className="r"+(x.revoked?" x":"");d.textContent=x.name+(x.revoked?" (band)":"")+" - "+x.link+" ";
+var c=document.createElement("button");c.className="s";c.textContent="Copy";c.onclick=function(){navigator.clipboard.writeText(x.link)};d.appendChild(c);
+if(!x.revoked){var z=document.createElement("button");z.className="s";z.textContent="Device reset";z.onclick=function(){if(confirm("Device reset karein? Student ko wahi link naye device par kholna hoga."))api({action:"reset",id:x.id}).then(show)};d.appendChild(z);var v=document.createElement("button");v.className="s";v.textContent="Band karo";v.onclick=function(){api({action:"revoke",id:x.id}).then(show)};d.appendChild(v)}l.appendChild(d)})})}
+$("mk").onclick=function(){api({action:"create",name:$("nm").value}).then(function(r){$("o").textContent=r.error||("Link: "+r.link);if(r.link){navigator.clipboard.writeText(r.link).catch(function(){});show()}})};
+$("ls").onclick=show;
+</script></body></html>

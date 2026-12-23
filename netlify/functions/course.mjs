@@ -17,7 +17,7 @@ export default async (req) => {
   const mine = dv && rec.devices.includes(dv);
   if (fromLink && !mine) {
     if (mine) return go("/course", ck(k, dv));
-    if (rec.devices.length >= 2) return used();
+    if (rec.devices.length >= 1) return used();
     if (req.method !== "POST")
       return html(`<h2>Course kholo</h2><p><b>Pehle dhyan do:</b> agar ye page WhatsApp, Telegram ya Instagram ke andar khula hai, to abhi button mat dabao. Menu se "Open in Chrome" ya "Open in Safari" chuno. Private/Incognito mode use mat karo.</p><p>Ye link sirf 2 browser par chalega. Jis phone ya computer par padhna hai, usi par neeche ka button dabao.</p><form method="post" action="/course"><input type="hidden" name="k" value="${k.replace(/[^\w-]/g, "")}"><button style="font:inherit;padding:14px;width:100%;background:#c4161c;color:#fff;border:0;border-radius:8px">Haan, is device par kholo</button></form>`);
     const nd = crypto.randomBytes(12).toString("base64url");

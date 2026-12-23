@@ -15,7 +15,7 @@ export default async (req) => {
   if (!rec || rec.revoked) return go("/?access=1");
   const dv = cookie(req, "dv");
   const mine = dv && rec.devices.includes(dv);
-  if (fromLink) {
+  if (fromLink && !mine) {
     if (mine) return go("/course", ck(k, dv));
     if (rec.devices.length >= 2) return used();
     if (req.method !== "POST")
